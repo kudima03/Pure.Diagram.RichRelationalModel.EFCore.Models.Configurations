@@ -38,5 +38,12 @@ public sealed record DiagramSeriesConfiguration
             .HasConversion(new StringTypeConverter())
             .HasMaxLength(64)
             .Metadata.SetValueComparer(new StringValueComparer());
+
+        builder
+            .Property(x => x.Color)
+            .IsRequired()
+            .HasConversion(new StringTypeConverter())
+            .HasMaxLength(7)
+            .Metadata.SetValueComparer(new StringValueComparer());
     }
 }
