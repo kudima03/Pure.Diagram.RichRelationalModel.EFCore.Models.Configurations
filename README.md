@@ -16,7 +16,7 @@ EF Core `IEntityTypeConfiguration<T>` implementations for the **Pure.Diagram** r
 | Type | Entity | Description |
 |---|---|---|
 | `DiagramConfiguration` | `DiagramEFCoreModel` | GUID PK, Title and Description columns, TypeId FK, one-to-many Series navigation |
-| `DiagramTypeConfiguration` | `DiagramTypeEFCoreModel` | GUID PK, Name column (max 128) |
+| `DiagramTypeConfiguration` | `DiagramTypeEFCoreModel` | GUID PK, Name column (max 64, unique index) |
 | `DiagramSeriesConfiguration` | `DiagramSeriesEFCoreModel` | GUID PK, DiagramId FK, Label and Source string columns |
 
 ## Dependencies
