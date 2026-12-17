@@ -7,6 +7,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.3.0.0] — 2026-12-17
+
+### Added
+
+- `DiagramSeriesConfiguration` maps the new series `Color` column: required, hex color `#RRGGBB` (max length 7), stored through the Pure string converter and value comparer.
+
+### Changed
+
+- **Breaking:** updated Pure.Diagram.RichRelationalModel.EFCore.Models to 0.1.0-preview.3.0.0, whose `DiagramSeriesEFCoreModel` adds a required `Color` property. Databases need the new column in their schema.
+
+### Fixed
+
+- README now states the correct max length for the DiagramType `Name` column.
+
 ## [0.1.0-preview.2.3.0] — 2026-11-11
 
 ### Added
