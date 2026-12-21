@@ -37,7 +37,11 @@ public sealed record DiagramConfiguration : IEntityTypeConfiguration<DiagramEFCo
             .HasConversion(new GuidTypeConverter())
             .Metadata.SetValueComparer(new GuidValueComparer());
 
-        _ = builder.HasOne(x => x.TypeNavigation).WithMany().HasForeignKey(x => x.TypeId);
+        _ = builder
+            .HasOne(x => x.TypeNavigation)
+            .WithMany()
+            .HasForeignKey(x => x.TypeId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         _ = builder
             .HasMany(x => x.SeriesNavigation)
