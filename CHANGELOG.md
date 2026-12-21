@@ -11,6 +11,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Breaking:** a diagram type that diagrams still use can no longer be deleted.
+  `DiagramConfiguration` now maps the diagram → diagram type foreign key (`TypeId`)
+  with `DeleteBehavior.Restrict`. Previously it cascaded, so deleting a type silently
+  deleted every diagram of that type together with its series. Delete those diagrams
+  first. Your next migration drops and re-adds the foreign key with
+  `ON DELETE RESTRICT`; data is kept.
 - **Breaking:** updated Pure.Diagram.RichRelationalModel.EFCore.Models to
   0.1.0-preview.4.0.0, whose models throw `NotSupportedException` from `Equals`,
   `GetHashCode` and `ToString`.

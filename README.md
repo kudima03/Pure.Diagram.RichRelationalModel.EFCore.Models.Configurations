@@ -15,9 +15,16 @@ EF Core `IEntityTypeConfiguration<T>` implementations for the **Pure.Diagram** r
 
 | Type | Entity | Description |
 |---|---|---|
-| `DiagramConfiguration` | `DiagramEFCoreModel` | GUID PK, Title and Description columns, TypeId FK, one-to-many Series navigation |
+| `DiagramConfiguration` | `DiagramEFCoreModel` | GUID PK, Title and Description columns, TypeId FK (delete restricted), one-to-many Series navigation (cascade delete) |
 | `DiagramTypeConfiguration` | `DiagramTypeEFCoreModel` | GUID PK, Name column (max 64, unique index) |
 | `DiagramSeriesConfiguration` | `DiagramSeriesEFCoreModel` | GUID PK, DiagramId FK, Label and Source string columns, Color column (hex `#RRGGBB`, max 7) |
+
+## Delete behavior
+
+- Deleting a diagram deletes its series.
+- A diagram type that diagrams still use cannot be deleted: the database rejects the
+  delete (`ON DELETE RESTRICT`) and `SaveChanges` throws `DbUpdateException`. Delete
+  those diagrams first.
 
 ## Dependencies
 
