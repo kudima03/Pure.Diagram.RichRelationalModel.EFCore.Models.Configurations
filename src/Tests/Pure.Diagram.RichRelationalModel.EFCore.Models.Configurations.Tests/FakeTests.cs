@@ -1,7 +1,0 @@
-namespace Pure.Diagram.RichRelationalModel.EFCore.Models.Configurations.Tests;
-
-public sealed record FakeTests
-{
-    [Fact]
-    public void FakeTest() { }
-}

@@ -7,6 +7,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** updated Pure.Diagram.RichRelationalModel.EFCore.Models to
+  0.1.0-preview.4.0.0, whose models throw `NotSupportedException` from `Equals`,
+  `GetHashCode` and `ToString`.
+- Updated Pure.Primitives.Abstractions.EFCore.Converters to 0.1.0-preview.1.0.0,
+  which brings Pure.Primitives 4.1.0. The `Guid` and `string` columns mapped here
+  are stored as before.
+
 ## [0.1.0-preview.3.0.0] — 2026-12-17
 
 ### Added
